@@ -1,0 +1,44 @@
+name: Build Windows Executable (.exe)
+
+on:
+  push:
+    branches:
+      - main
+      - master
+  workflow_dispatch:
+
+jobs:
+  build-windows-exe:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install project dependencies
+        run: npm install
+
+      - name: Install Electron & Electron Builder
+        run: npm install --no-save electron electron-builder
+
+      - name: Build production bundle for Electron
+        shell: pwsh
+        run: |
+          $env:ELECTRON_BUILD="true"
+          npm run build
+
+      - name: Package Windows Portable & Installer (.exe)
+        run: npx electron-builder --win --x64 --publish never
+
+      - name: Upload Windows .exe Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: Barcode-128-Windows-EXE
+          path: release/*.exe
+          retention-days: 30
