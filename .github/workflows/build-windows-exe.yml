@@ -23,9 +23,6 @@ jobs:
       - name: Install project dependencies
         run: npm install --no-audit --no-fund
 
-      - name: Install Electron & Electron Builder
-        run: npm install -D electron electron-builder --no-audit --no-fund
-
       - name: Build production bundle for Electron
         shell: pwsh
         run: |
