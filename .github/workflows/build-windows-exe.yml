@@ -22,7 +22,7 @@ jobs:
           cache: npm
 
       - name: Install project dependencies
-        run: npm install
+        run: npm ci
 
       - name: Install Electron & Electron Builder
         run: npm install --no-save electron electron-builder
