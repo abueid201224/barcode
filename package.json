@@ -16,7 +16,7 @@
   },
   "build": {
     "appId": "com.barcode128.studio",
-    "productName": "Barcode 128 Studio",
+    "productName": "Barcode-128-Studio",
     "directories": {
       "output": "release"
     },
@@ -25,6 +25,7 @@
       "electron/**/*"
     ],
     "win": {
+      "signAndEditExecutable": false,
       "target": [
         {
           "target": "portable",
